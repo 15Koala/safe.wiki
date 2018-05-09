@@ -15,12 +15,12 @@
 ### 示例
 
 ``` //定义一个http客户端
-``` ChainClient chainClient = new ChainClient( "ip of your node", port );`
-`//定义一个简单钱包对象`
-`Wallet wallet = new SimpleWallet();`
-`//导入私钥到钱包`
-`wallet.importKey("5KQwrPbwdL6PhXujxW37FSSQZ1JiwsST4cqQzDeyXtP79zkvFD3");`
-`//初始化一个账户对象，第一个参数为账户名称`
-`AcountClient ac = new AcountClient("afc", wallet, chainClient);`
-`//转账给eosio账户100个AFC币`
-`ac.issueAFC("eosio", 100, "airdrop")`
+ChainClient chainClient = new ChainClient( "ip of your node", port );
+//定义一个简单钱包对象`
+Wallet wallet = new SimpleWallet();
+//导入私钥到钱包`
+wallet.importKey("5KQwrPbwdL6PhXujxW37FSSQZ1JiwsST4cqQzDeyXtP79zkvFD3");
+//初始化一个账户对象，第一个参数为账户名称
+AcountClient ac = new AcountClient("afc", wallet, chainClient);
+//转账给eosio账户100个AFC币`
+ac.issueAFC("eosio", 100, "airdrop")
