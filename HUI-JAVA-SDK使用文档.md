@@ -12,3 +12,4 @@
 
 ### 示例
 
+> ChainClient chainClient = new ChainClient( "localhost", 80 );	
