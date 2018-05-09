@@ -14,8 +14,8 @@
 
 ### 示例
 
-`//定义一个http客户端`
-`ChainClient chainClient = new ChainClient( "ip of your node", port );`
+``` //定义一个http客户端
+``` ChainClient chainClient = new ChainClient( "ip of your node", port );`
 `//定义一个简单钱包对象`
 `Wallet wallet = new SimpleWallet();`
 `//导入私钥到钱包`
