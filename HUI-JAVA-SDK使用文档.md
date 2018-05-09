@@ -5,3 +5,10 @@
 # 目标
 
 &emsp;&emsp;主链是基于EOS DWAN3.0搭建的私有链网络，交互协议与EOS一致，SAFE-JAVA-SDK使用jni技术封装了钱包核心Native接口，实现了一个轻量化的java钱包，可以让应用无需依赖keosd服务发起交易（并对交易签名）请求。开发者也可以使用基础native接口开发属于自己的钱包应用、代理客户端等。
+
+# 下载SDK
+
+下载并编译代码：[SDK代码地址](https://github.com/15Koala/safe/tree/master/safe-sdks)
+
+# 示例
+
