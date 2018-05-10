@@ -14,8 +14,8 @@ EOSIO包含一个重要组件，他们分别是：
 
 下载全部eos和子模块代码，将其克隆在eos目录下
 
-```git clone https://github.com/EOSIO/eos --recursive```
+``` git clone https://github.com/EOSIO/eos --recursive ```
 
 如果之前没用使用--recursive参数，或者是后续更新代码，可以用下面的命令更新
 
-```git submodule update --init --recursive```
+``` git submodule update --init --recursive ```
