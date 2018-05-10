@@ -18,6 +18,11 @@ cp -rf cleos eosjni
 ```
 cd eosjni; vim CMakeList.txt
 mv main.cpp EosJni.cpp
+```
+
+修改后文件内容如下：
+
+```
 #add_executable( cleos main.cpp httpc.cpp help_text.cpp localize.hpp config.hpp CLI11.hpp)
 ADD_LIBRARY(eosjni SHARED EosJni.cpp httpc.cpp help_text.cpp localize.hpp config.hpp CLI11.hpp)
 #ADD_LIBRARY(eosjni SHARED main2.cpp )
