@@ -4,4 +4,65 @@ EOS支持C、C++开发以及Http协议调用，然而http协议需要依赖EOS�
 
 <h2 id="compile">编译</h2>
 
-JNI支持的基础在于需要将EOS依赖编译成动态库才可以调用，静态库难以支持JNI。
+JNI支持的基础在于需要将EOS依赖编译成动态库才可以调用，静态库难以支持JNI。不幸的是，EOS编译出来的库均为静态库，首先我们需要找到一个可以调用全部依赖的模块，那就是cleos，它可以对链的API做各种操作：
+
+在EOS工程里创建一个动态库的CMake目录，利用cleos代码即可，复制一份，命名为eosjni。
+
+```
+cd eos/programs
+cp -rf cleos eosjni
+```
+
+接下来修改eosjni里面的CMakeList.txt，将原先的cleos改为eosjni即可，再将programs下的CMakeList.txt增加eosjni的编译选项
+
+```
+cd eosjni; vim CMakeList.txt
+#add_executable( cleos main.cpp httpc.cpp help_text.cpp localize.hpp config.hpp CLI11.hpp)
+ADD_LIBRARY(eosjni SHARED EosJni.cpp httpc.cpp help_text.cpp localize.hpp config.hpp CLI11.hpp)
+#ADD_LIBRARY(eosjni SHARED main2.cpp )
+if( UNIX AND NOT APPLE )
+  set(rt_library rt )
+endif()
+
+find_package( Gperftools QUIET )
+if( GPERFTOOLS_FOUND )
+    message( STATUS "Found gperftools; compiling with TCMalloc")
+    list( APPEND PLATFORM_SPECIFIC_LIBS tcmalloc )
+endif()
+
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../.git)
+  find_package(Git)
+  if(GIT_FOUND)
+    execute_process(
+      COMMAND ${GIT_EXECUTABLE} rev-parse --short=8 HEAD
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../.."
+      OUTPUT_VARIABLE "cleos_BUILD_VERSION"
+      ERROR_QUIET
+      OUTPUT_STRIP_TRAILING_WHITESPACE)
+    message(STATUS "Git commit revision: ${cleos_BUILD_VERSION}")
+  else()
+    set(cleos_BUILD_VERSION 0)
+  endif()
+else()
+  set(cleos_BUILD_VERSION 0)
+endif()
+
+find_package(Intl REQUIRED)
+
+set(LOCALEDIR ${CMAKE_INSTALL_PREFIX}/share/locale)
+set(LOCALEDOMAIN eosjni)
+configure_file(config.hpp.in config.hpp ESCAPE_QUOTES)
+
+target_include_directories(eosjni PUBLIC ${Intl_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR})
+
+target_link_libraries( eosjni
+                       PRIVATE appbase chain_api_plugin producer_plugin chain_plugin http_plugin eosio_chain fc ${CMAKE_DL_LIBS} ${PLATFORM_SPECIFIC_LIBS} ${Intl_LIBRARIES} )
+
+install( TARGETS
+   eosjni
+
+   RUNTIME DESTINATION ${CMAKE_INSTALL_FULL_BINDIR}
+   LIBRARY DESTINATION ${CMAKE_INSTALL_FULL_LIBDIR}
+   ARCHIVE DESTINATION ${CMAKE_INSTALL_FULL_LIBDIR}
+)
+```
