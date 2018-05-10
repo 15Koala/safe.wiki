@@ -110,3 +110,28 @@ if( APPLE )
     endif( APPLE )
 ```
 
+基础依赖库也需要重新编译，其中包含boost，openssl  spk256 需要增加-fPIC选项。另外gmp库不太容易增加-fPIC，可以这样做先生成eosjni的cmakebuild 文件，然后修改依赖，吧libgmp.a修改成libgmp.so
+
+```
+vim ~/eos/build/programs/eosjni/CMakeFiles/eosjni.dir/build.make
+vim ~/eos/build/programs/eosjni/CMakeFiles/eosjni.dir/link.txt
+```
+
+其他的基础依赖库，如boost，openssl  spk256也可以在上面的build.make和link.txt修改，将依赖方式改成动态库即可，下面是gmp的例子：
+**注意gmp的依赖方式，其他库类同**
+
+```
+build.make修改依赖方式
+...
+programs/eosjni/libeosjni.so: /usr/lib/x86_64-linux-gnu/libbz2.so
+programs/eosjni/libeosjni.so: /usr/local/lib/libsecp256k1.a
+programs/eosjni/libeosjni.so: /usr/lib/x86_64-linux-gnu/libgmp.so
+programs/eosjni/libeosjni.so: programs/eosjni/CMakeFiles/eosjni.dir/link.txt
+...
+
+link.txt修改依赖方式
+...
+/usr/lib/x86_64-linux-gnu/libbz2.so -ldl -lrt /usr/local/lib/libsecp256k1.a -lgmp
+...
+
+```
