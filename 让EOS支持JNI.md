@@ -155,7 +155,7 @@ link.txt修改依赖方式
 cd eos
 ./eos_build.sh
 ```
-<h2 id="cmake">JNI编写</h2>
+<h2 id="cmake">JNI编写与运行</h2>
 
 以生成KeyPair为例，在eosjni目录下的EosJni.cpp中编写函数，下面是核心代码：
 ```
