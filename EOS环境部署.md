@@ -2,9 +2,11 @@
 
 # 目录
 
-[概述](#overview)
+* [概述](#overview)
+* [获取代码](#gettingthecode)
+* [构建工程](#build)
 
-<h2 id="overview">概述</h2>
+<h1 id="overview">概述</h1>
 
 EOSIO包含一个重要组件，他们分别是：
 
@@ -14,7 +16,7 @@ EOSIO包含一个重要组件，他们分别是：
 
 上面大致介绍了各个组件的基本含义，我们的重点在于编译EOS，以便为下一步JNI封装的SDK调用提供基础环境。
 
-# 获取代码
+<h1 id="gettingthecode">获取代码<h1>
 
 下载全部eos和子模块代码，将其克隆在eos目录下
 
@@ -27,7 +29,7 @@ git clone https://github.com/EOSIO/eos --recursive
 ``` 
 git submodule update --init --recursive 
 ```
-# 构建工程
+<h1 id="build">构建工程</h1>
 
 依赖包安装和代码编译链接只需要运行eosio_build.sh即可，构建完之后所有的库和执行程序会出现在`eos/build`目录下，可执行程序都在`eos/build/programs`目录下
 
