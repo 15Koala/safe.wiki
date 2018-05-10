@@ -2,6 +2,10 @@
 
 EOS支持C、C++开发以及Http协议调用，然而http协议需要依赖EOS基础组件服务才能够正常使用，而一些深度开发，比如自定义钱包、涉及底层调用时http并不能满足所有需求，这就无法满足日益增长的开发者的需求，大数据行业的程序员熟悉java、Python等语言，他们急迫的希望使用EOS这样强有力的区块链开源代码。另外本文档仅作为抛砖引玉，介绍了将EOS接口封装到JNI的关键技术，更多的JNI接口，读者可以自行封装。
 
+<h2 id="cmake">JNI支持前提</h2>
+
+前提是已经正常编译了EOS工程，并且未删除build目录中生成的文件
+
 <h2 id="cmake">修改CMake配置</h2>
 
 JNI支持的基础在于需要将EOS依赖编译成动态库才可以调用，静态库难以支持JNI。不幸的是，EOS编译出来的库均为静态库，首先我们需要找到一个可以调用全部依赖的模块，那就是cleos，它可以对链的API做各种操作：
@@ -110,6 +114,13 @@ if( APPLE )
     endif( APPLE )
 ```
 
+至此，运行eos下的eos_build.sh，生成eosjni的build文件，此时会报错提示，jni需要动态库。
+
+```
+cd eos
+./eos_build.sh
+```
+
 基础依赖库也需要重新编译，其中包含boost，openssl  spk256 需要增加-fPIC选项。另外gmp库不太容易增加-fPIC，可以这样做先生成eosjni的cmakebuild 文件，然后修改依赖，吧libgmp.a修改成libgmp.so
 
 ```
@@ -135,3 +146,14 @@ link.txt修改依赖方式
 ...
 
 ```
+
+<h2 id="cmake">编译</h2>
+
+本次编译即可成功。
+
+```
+cd eos
+./eos_build.sh
+```
+
+
