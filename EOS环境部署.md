@@ -5,6 +5,7 @@
 * [概述](#overview)
 * [获取代码](#gettingthecode)
 * [构建工程](#build)
+** [自动构建脚本](#autorun)
 
 <h1 id="overview">概述</h1>
 
@@ -33,7 +34,7 @@ git submodule update --init --recursive
 
 依赖包安装和代码编译链接只需要运行eosio_build.sh即可，构建完之后所有的库和执行程序会出现在`eos/build`目录下，可执行程序都在`eos/build/programs`目录下
 
-## 自动构建脚本
+<h2 id="autorun">自动构建脚本<h2>
 
 脚本目前支持一下几个操作系统：
 
