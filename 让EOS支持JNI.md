@@ -155,5 +155,44 @@ link.txt修改依赖方式
 cd eos
 ./eos_build.sh
 ```
+<h2 id="cmake">JNI编写</h2>
 
+以生成KeyPair为例，在eosjni目录下的EosJni.cpp中编写函数，下面是核心代码：
+```
+JNIEXPORT jstring JNICALL Java_com_safe_sdk_jni_EosJni_createKey(JNIEnv *env, jobject obj) {
+        auto pk    = private_key_type::generate();
+        string privs = string(pk);
+        string pubs  = string(pk.get_public_key());
+        string result = privs + "\n" + pubs;
+        jstring rtstr = env->NewStringUTF(result.c_str());
+        return rtstr;
+}
+```
 
+上面函数对应的java代码如下：
+
+```
+ackage com.safe.sdk.jni;
+
+public class EosJni {
+	
+	public static native String createKey();
+
+        static {
+          System.loadLibrary("eosjni");
+        }
+
+    public static void main(String args[]) {
+    	
+        System.out.println(EosJni.createKey());
+       
+    }
+}
+```
+
+编译java文件后运行方式需要使用参数-Djava.library.path指定类库路径，类库文件为eosjni.so
+
+```
+java -Djava.library.path=~/eos/build/programs/eosjni/ -jar EosJni.jar
+```
+执行成功。
