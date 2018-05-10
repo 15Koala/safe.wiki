@@ -13,10 +13,11 @@ cd eos/programs
 cp -rf cleos eosjni
 ```
 
-接下来修改eosjni里面的CMakeList.txt，将原先的cleos改为eosjni即可，再将programs下的CMakeList.txt增加eosjni的编译选项
+接下来修改eosjni里面的CMakeList.txt，将原先的cleos改为eosjni即可，将main.cpp改名为EosJni.cpp，再将programs下的CMakeList.txt增加eosjni的编译选项
 
 ```
 cd eosjni; vim CMakeList.txt
+mv main.cpp EosJni.cpp
 #add_executable( cleos main.cpp httpc.cpp help_text.cpp localize.hpp config.hpp CLI11.hpp)
 ADD_LIBRARY(eosjni SHARED EosJni.cpp httpc.cpp help_text.cpp localize.hpp config.hpp CLI11.hpp)
 #ADD_LIBRARY(eosjni SHARED main2.cpp )
