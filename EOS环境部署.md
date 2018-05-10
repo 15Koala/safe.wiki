@@ -5,7 +5,7 @@
 * [概述](#overview)
 * [获取代码](#gettingthecode)
 * [构建工程](#build)
-- * [自动构建脚本](#autorun)
+  - [自动构建脚本](#autorun)
 
 <h1 id="overview">概述</h1>
 
