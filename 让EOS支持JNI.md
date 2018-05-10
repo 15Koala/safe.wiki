@@ -72,3 +72,15 @@ install( TARGETS
    ARCHIVE DESTINATION ${CMAKE_INSTALL_FULL_LIBDIR}
 )
 ```
+
+eos/program下的CMakeList.txt增加eosjni的编译选项：
+
+```
+add_subdirectory( nodeos )
+add_subdirectory( cleos )
+add_subdirectory( keosd )
+add_subdirectory( eosio-launcher )
+add_subdirectory( eosio-applesedemo )
+add_subdirectory( eosio-abigen )
+**add_subdirectory( eosjni )**
+```
