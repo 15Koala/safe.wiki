@@ -31,17 +31,17 @@ git submodule update --init --recursive
 
 脚本目前支持一下几个操作系统：
 
-* Amazon 2017.09 and higher.
-* Centos 7.
-* Fedora 25 and higher (Fedora 27 recommended).
-* Mint 18.
-* Ubuntu 16.04 (Ubuntu 16.10 recommended).
-* MacOS Darwin 10.12 and higher (MacOS 10.13.x recommended).
+* Amazon 2017.09 版本或者更高
+* Centos 7
+* Fedora 25 版本或者更高 (推荐 Fedora 27)
+* Mint 18
+* Ubuntu 16.04 (推荐 Ubuntu 16.10)
+* MacOS Darwin 10.12 版本或者更高 (推荐 MacOS 10.13.x)
 
 硬件要求（适用于所有平台）
 
-* 8GB RAM free required
-* 20GB Disk free required
+* 至少 8GB 内存容量剩余
+* 至少 20GB 硬盘容量剩余
 
 运行构建脚本
 
