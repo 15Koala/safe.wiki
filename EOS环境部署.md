@@ -8,7 +8,7 @@
   - [自动构建脚本](#autorun)
   - [安装可执行程序](#install)
 
-<h1 id="overview">概述</h1>
+<h2 id="overview">概述</h2>
 
 EOSIO包含一个重要组件，他们分别是：
 
@@ -18,7 +18,7 @@ EOSIO包含一个重要组件，他们分别是：
 
 上面大致介绍了各个组件的基本含义，我们的重点在于编译EOS，以便为下一步JNI封装的SDK调用提供基础环境。
 
-<h1 id="gettingthecode">获取代码<h1>
+<h2 id="gettingthecode">获取代码<h2>
 
 下载全部eos和子模块代码，将其克隆在eos目录下
 
@@ -31,11 +31,11 @@ git clone https://github.com/EOSIO/eos --recursive
 ``` 
 git submodule update --init --recursive 
 ```
-<h1 id="build">构建工程</h1>
+<h2 id="build">构建工程</h2>
 
 依赖包安装和代码编译链接只需要运行eosio_build.sh即可，构建完之后所有的库和执行程序会出现在`eos/build`目录下，可执行程序都在`eos/build/programs`目录下
 
-<h2 id="autorun">自动构建脚本<h2>
+<h3 id="autorun">自动构建脚本<h3>
 
 脚本目前支持一下几个操作系统：
 
@@ -60,7 +60,7 @@ cd eos
 ./eosio_build.sh
 ```
 
-<h2 id="install">安装可执行程序</h2>
+<h3 id="install">安装可执行程序</h3>
 
 为了方便开发，我们将eos的几个重要组件安装在/usr/local 目录下，安装时可能需要root权限，所以我们在安装时带上sudo：
 
