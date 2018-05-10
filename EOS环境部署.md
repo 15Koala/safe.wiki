@@ -6,6 +6,7 @@
 * [获取代码](#gettingthecode)
 * [构建工程](#build)
   - [自动构建脚本](#autorun)
+  - [安装可执行程序](#install)
 
 <h1 id="overview">概述</h1>
 
@@ -59,7 +60,7 @@ cd eos
 ./eosio_build.sh
 ```
 
-## 安装可执行程序
+<h2 id="install">安装可执行程序</h2>
 
 为了方便开发，我们将eos的几个重要组件安装在/usr/local 目录下，安装时可能需要root权限，所以我们在安装时带上sudo：
 
